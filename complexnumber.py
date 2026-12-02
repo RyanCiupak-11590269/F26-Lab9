@@ -11,6 +11,9 @@ class ComplexNumber:
 
     # TODO 1: Implement the __sub__ method to subtract two complex numbers.
     def __sub__(self, other):
+        new_real = self._real - other._real
+        new_imag = self._imag - other._imag
+        return ComplexNumber(new_real, new_imag)
         # complete this method following the example of __add__ method
         
 
