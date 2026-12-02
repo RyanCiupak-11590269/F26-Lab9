@@ -56,6 +56,10 @@ class Fraction :
    #  @return a new Fraction object resulting from the subtraction
    #      
    def __sub__(self, rhsValue) :
+      num = (self._numerator * rhsValue._denominator -
+            self._denominator * rhsValue._numerator)
+      den = self._denominator * rhsValue._denominator
+      return Fraction(num, den)
     # complete this method following the example of __add__ method
       
    ## Determines if this fraction is equal to another fraction.
@@ -72,6 +76,8 @@ class Fraction :
    #  @return True if the fractions are not equal
    #            
    def __ne__(self, rhsValue) :
+      return (self._numerator != rhsValue._numerator or
+              self._denominator != rhsValue._denominator)
       # complete this method following the example of __eq_ method
 
  ## Determines if this fraction is less than another fraction.
@@ -88,6 +94,8 @@ class Fraction :
    #  @return True if if this fraction is less than or equal to the other
    #            
    def __le__(self, rhsValue) :
+      return (self._numerator * rhsValue._denominator <= 
+                  self._denominator * rhsValue._numerator)
       # complete this method following the example of __lt__ method
 
    # === TODO 4
@@ -96,6 +104,8 @@ class Fraction :
    #  @return True if if this fraction is greater than the other
    #            
    def __gt__(self, rhsValue) :
+      return (self._numerator * rhsValue._denominator > 
+                  self._denominator * rhsValue._numerator)
       # complete this method following the example of __lt__ method
      
    # === TODO 5
@@ -104,6 +114,8 @@ class Fraction :
    #  @return True if if this fraction is greater than or equal to the other
    #            
    def __ge__(self, rhsValue) :
+      return (self._numerator * rhsValue._denominator >= 
+                  self._denominator * rhsValue._numerator)
       # complete this method following the example of __lt__ method
      
    ## Converts a fraction to a floating-point number.
